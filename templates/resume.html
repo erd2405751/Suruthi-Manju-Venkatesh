@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Academic CV — {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="detail-page resume-page">
+  <div class="container">
+    <div class="resume-toolbar no-print">
+      <a href="{{ url_for('home') }}" class="back-link">&larr; Back to Portfolio</a>
+      <button type="button" class="btn btn-primary btn-sm" id="printResumeBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect width="12" height="8" x="6" y="14"></rect>
+        </svg>
+        Print / Save as PDF
+      </button>
+    </div>
+
+    <article class="resume-sheet">
+      <header class="resume-header">
+        <div>
+          <h1>{{ profile.name }}</h1>
+          <p class="resume-role">{{ profile.role }}</p>
+        </div>
+        <div class="resume-contact">
+          <span>{{ profile.location }}</span>
+          <a href="mailto:{{ profile.socials.email }}">{{ profile.socials.email }}</a>
+          <a href="{{ profile.socials.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="{{ profile.socials.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </header>
+
+      <section class="resume-section">
+        <h2>Education</h2>
+        <div class="resume-row">
+          <div>
+            <strong>{{ profile.school }}</strong> — {{ profile.grade }} ({{ profile.class_year }})
+            <p class="resume-sub">{{ profile.academics.gpa }} · {{ profile.academics.standing }}</p>
+            <p class="resume-sub"><strong>Intended Focus:</strong> {{ profile.intended_majors }}</p>
+            <p class="resume-sub"><strong>Coursework:</strong> {{ profile.academics.coursework | join(", ") }}</p>
+          </div>
+          <span class="resume-date">{{ profile.class_year }}</span>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Selected Projects &amp; Research</h2>
+        {% for project in profile.projects %}
+          <div class="resume-row">
+            <div>
+              <strong>{{ project.title }}</strong> <span class="resume-muted">({{ project.role }} · {{ project.category }})</span>
+              <p class="resume-sub">{{ project.summary }}</p>
+              <p class="resume-sub"><em>Outcome:</em> {{ project.impact }} · <em>Stack:</em> {{ project.tech_stack | join(", ") }}</p>
+            </div>
+            <span class="resume-date">{{ project.year }}</span>
+          </div>
+        {% endfor %}
+      </section>
+
+      <section class="resume-section">
+        <h2>Leadership &amp; Service</h2>
+        {% for item in profile.leadership %}
+          <div class="resume-row">
+            <div>
+              <strong>{{ item.role }}</strong> — {{ item.organization }}
+              <p class="resume-sub">{{ item.summary }} ({{ item.impact }})</p>
+            </div>
+            <span class="resume-date">{{ item.period }}</span>
+          </div>
+        {% endfor %}
+      </section>
+
+      <section class="resume-section">
+        <h2>Honors &amp; Recognition</h2>
+        <ul class="resume-honors">
+          {% for honor in profile.honors %}
+            <li>
+              <span><strong>{{ honor.title }}</strong> — {{ honor.org }} ({{ honor.scope }})</span>
+              <span class="resume-date">{{ honor.year }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="resume-section">
+        <h2>Skills &amp; Toolkit</h2>
+        {% for group in profile.skill_groups %}
+          <p class="resume-sub"><strong>{{ group.title }}:</strong> {{ group.skills | join(", ") }}</p>
+        {% endfor %}
+      </section>
+    </article>
+  </div>
+</section>
+{% endblock %}

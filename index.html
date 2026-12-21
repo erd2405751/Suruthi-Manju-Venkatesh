@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Suruthi Manju Venkatesh — Aspiring Product Designer · B.Des Applicant · Maker. I am an aspiring product designer preparing to pursue a Bachelor of Design (B.Des) in Product Design. I love observing how people interact with everyday things, sketching bold concepts, and turning simple materials into thoughtful, delightful prototypes."
+  />
+  <title>Suruthi Manju Venkatesh — Festive B.Des Product Design Portfolio</title>
+
+  <!-- Prevent flash of wrong theme & enable progressive scroll reveals -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Friendly, expressive display + clean UI font pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="static/style.css" />
+  
+</head>
+<body>
+  <!-- Continuous gentle snowfall canvas overlay -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Candy-cane scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Sticky Festive Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Suruthi Manju Venkatesh Home">
+        <span class="brand-monogram">SMV</span>
+        <span class="brand-meta">
+          <span class="brand-name">Suruthi Manju Venkatesh</span>
+          <span class="brand-sub">B.Des Product Design · Class of 2027</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#work" class="nav-link" data-section="work">Portfolio</a>
+        <a href="#writing" class="nav-link" data-section="writing">Journal</a>
+        <a href="#leadership" class="nav-link" data-section="leadership">Leadership</a>
+        <a href="#academics" class="nav-link" data-section="academics">B.Des Prep</a>
+        <a href="#academics" class="nav-link ">CV</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-pill-btn"
+          id="snowToggle"
+          aria-label="Toggle snowfall effect"
+          aria-pressed="true"
+          title="Pause or resume snowfall"
+        >
+          <span class="snow-icon" aria-hidden="true">❄</span>
+          <span class="snow-label">Snow</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch color theme"
+          title="Switch between Snow White & Pine Night theme"
+        >
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-nav">Contact</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Twinkling Christmas Lights String along navbar bottom edge -->
+    <div class="fairy-lights" aria-hidden="true">
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="container mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#about">About &amp; Philosophy</a>
+        <a href="#work">Design Portfolio</a>
+        <a href="#writing">Design Journal</a>
+        <a href="#leadership">Leadership &amp; Craft</a>
+        <a href="#academics">B.Des Prep &amp; Honors</a>
+        <a href="#academics">Printable Design CV</a>
+        <a href="#contact" class="mobile-nav-cta">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+<!-- =====================================================================
+     HERO SECTION — Festive Christmas Tree + Interactive Gift Boxes!
+     ===================================================================== -->
+<section id="top" class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <div class="season-pill reveal">
+        <span aria-hidden="true">🎄</span>
+        <span>Season&#39;s Greetings · Holiday Portfolio Edition 2026</span>
+      </div>
+
+      <p class="hero-greeting reveal">Merry Christmas &amp; Welcome — I'm</p>
+      <h1 class="hero-name reveal">Suruthi Manju Venkatesh</h1>
+
+      <h2 class="hero-headline reveal">Designing joyful objects, purposeful forms, and everyday magic.</h2>
+
+      <p class="hero-lead reveal">I am an aspiring product designer preparing to pursue a Bachelor of Design (B.Des) in Product Design. I love observing how people interact with everyday things, sketching bold concepts, and turning simple materials into thoughtful, delightful prototypes.</p>
+
+      <div class="hero-cta-row reveal">
+        <a href="#work" class="btn btn-primary">
+          Explore Design Projects
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+        <a href="#academics" class="btn btn-green">View Design CV</a>
+      </div>
+
+      <div class="hero-meta-strip reveal">
+        <div>
+          <span class="meta-key">Target Degree</span>
+          <span class="meta-val">B.Des in Product Design (Industrial &amp; Human-Centered Design)</span>
+        </div>
+        <div>
+          <span class="meta-key">Base &amp; Cohort</span>
+          <span class="meta-val">[Your City, Country] · Class of 2027</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Festive Illustrated Christmas Tree + Clickable Gifts Under the Tree -->
+    <aside class="hero-tree-stage reveal" aria-label="Christmas tree with interactive design gift boxes">
+      <div class="tree-card">
+        <div class="tree-scene">
+          <!-- Custom SVG Christmas Tree with Star, Ornaments, Lights & Gifts -->
+          <svg class="xmas-tree-svg" viewBox="0 0 420 430" role="img" aria-label="Decorated green Christmas tree with red and gold ornaments, twinkling lights, and wrapped gifts underneath">
+            <defs>
+              <linearGradient id="treeTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#229963"/>
+                <stop offset="100%" stop-color="#11613c"/>
+              </linearGradient>
+              <linearGradient id="treeMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b8252"/>
+                <stop offset="100%" stop-color="#0e5232"/>
+              </linearGradient>
+              <linearGradient id="treeBot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#177348"/>
+                <stop offset="100%" stop-color="#0b4027"/>
+              </linearGradient>
+              <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe58f" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Soft snow bank ground -->
+            <ellipse cx="210" cy="390" rx="190" ry="30" fill="#eaf5ef"/>
+            <ellipse cx="210" cy="388" rx="165" ry="21" fill="#ffffff"/>
+
+            <!-- Glowing halo behind star -->
+            <circle class="star-halo" cx="210" cy="54" r="38" fill="url(#starGlow)"/>
+
+            <!-- Tree Trunk -->
+            <rect x="190" y="325" width="40" height="58" rx="7" fill="#6d432b"/>
+            <rect x="200" y="325" width="12" height="58" fill="#825337" opacity="0.5"/>
+
+            <!-- Bottom Pine Tier -->
+            <path d="M210 185 L348 332 Q210 356 72 332 Z" fill="url(#treeBot)"/>
+            <!-- Snow scallops bottom -->
+            <path d="M84 329 Q114 316 144 331 Q174 318 210 334 Q246 318 276 331 Q306 316 336 329" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- Middle Pine Tier -->
+            <path d="M210 120 L318 252 Q210 272 102 252 Z" fill="url(#treeMid)"/>
+            <!-- Snow scallops middle -->
+            <path d="M114 249 Q142 238 172 252 Q210 239 248 252 Q278 238 306 249" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+
+            <!-- Top Pine Tier -->
+            <path d="M210 62 L284 176 Q210 192 136 176 Z" fill="url(#treeTop)"/>
+            <!-- Snow scallops top -->
+            <path d="M148 174 Q178 164 210 177 Q242 164 272 174" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Garland Ribbons -->
+            <path d="M158 158 Q210 182 260 156" fill="none" stroke="#f5b841" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+            <path d="M126 226 Q210 260 294 222" fill="none" stroke="#d92638" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+            <path d="M100 302 Q210 342 320 296" fill="none" stroke="#f5b841" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+            <!-- Ornaments (Red, White, Gold) -->
+            <g class="ornaments">
+              <circle class="orn orn-a" cx="192" cy="128" r="8" fill="#d92638"/>
+              <circle cx="190" cy="125" r="2.2" fill="#ffffff" opacity="0.8"/>
+
+              <circle class="orn orn-b" cx="234" cy="146" r="7.5" fill="#ffffff"/>
+              <circle class="orn orn-c" cx="168" cy="204" r="9.5" fill="#d92638"/>
+              <circle cx="165" cy="200" r="2.6" fill="#ffffff" opacity="0.85"/>
+
+              <circle class="orn orn-a" cx="215" cy="212" r="8.5" fill="#f5b841"/>
+              <circle class="orn orn-b" cx="262" cy="200" r="9" fill="#d92638"/>
+              <circle cx="259" cy="196" r="2.5" fill="#ffffff" opacity="0.8"/>
+
+              <circle class="orn orn-c" cx="136" cy="284" r="10.5" fill="#ffffff"/>
+              <circle class="orn orn-a" cx="184" cy="280" r="11" fill="#d92638"/>
+              <circle cx="180" cy="276" r="3" fill="#ffffff" opacity="0.85"/>
+
+              <circle class="orn orn-b" cx="238" cy="292" r="10" fill="#f5b841"/>
+              <circle class="orn orn-c" cx="288" cy="278" r="10.5" fill="#d92638"/>
+              <circle cx="284" cy="274" r="2.8" fill="#ffffff" opacity="0.8"/>
+            </g>
+
+            <!-- Golden Topper Star -->
+            <polygon
+              class="tree-star"
+              points="210,20 219,43 244,44 224,59 231,82 210,68 189,82 196,59 176,44 201,43"
+              fill="#fbbf24"
+              stroke="#fff4c4"
+              stroke-width="2"
+            />
+
+            <!-- Cute Candy Cane leaning near base -->
+            <g transform="translate(52 330) rotate(-14)">
+              <path d="M12 46 L12 16 A10 10 0 0 1 32 16" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M12 46 L12 16 A10 10 0 0 1 32 16" fill="none" stroke="#d92638" stroke-width="8" stroke-dasharray="7 7" stroke-linecap="round"/>
+            </g>
+
+            <!-- Tiny Decorative Gifts Drawn Directly Beneath the Tree -->
+            <!-- Left Red Gift -->
+            <g transform="translate(88 334)">
+              <rect x="0" y="14" width="58" height="44" rx="5" fill="#c81e2b"/>
+              <rect x="24" y="14" width="10" height="44" fill="#ffffff"/>
+              <rect x="0" y="30" width="58" height="9" fill="#ffffff"/>
+              <rect x="-4" y="6" width="66" height="12" rx="4" fill="#e0313f"/>
+              <rect x="24" y="6" width="10" height="12" fill="#f8fafc"/>
+              <ellipse cx="22" cy="4" rx="9" ry="5" transform="rotate(-18 22 4)" fill="#ffffff"/>
+              <ellipse cx="36" cy="4" rx="9" ry="5" transform="rotate(18 36 4)" fill="#ffffff"/>
+            </g>
+
+            <!-- Center-Left Green Gift -->
+            <g transform="translate(154 344)">
+              <rect x="0" y="12" width="52" height="36" rx="5" fill="#146c43"/>
+              <rect x="22" y="12" width="8" height="36" fill="#d92638"/>
+              <rect x="-3" y="5" width="58" height="10" rx="3" fill="#1e8a56"/>
+              <rect x="22" y="5" width="8" height="10" fill="#e0313f"/>
+              <ellipse cx="20" cy="3" rx="8" ry="4.5" transform="rotate(-15 20 3)" fill="#d92638"/>
+              <ellipse cx="32" cy="3" rx="8" ry="4.5" transform="rotate(15 32 3)" fill="#d92638"/>
+            </g>
+
+            <!-- Center-Right White & Red Tall Gift -->
+            <g transform="translate(216 326)">
+              <rect x="0" y="14" width="54" height="52" rx="5" fill="#ffffff" stroke="#d92638" stroke-width="1.5"/>
+              <rect x="22" y="14" width="10" height="52" fill="#c81e2b"/>
+              <rect x="0" y="34" width="54" height="10" fill="#c81e2b"/>
+              <rect x="-4" y="6" width="62" height="12" rx="4" fill="#fef2f2" stroke="#d92638" stroke-width="1.5"/>
+              <rect x="22" y="6" width="10" height="12" fill="#c81e2b"/>
+              <ellipse cx="20" cy="4" rx="9" ry="5" transform="rotate(-20 20 4)" fill="#c81e2b"/>
+              <ellipse cx="34" cy="4" rx="9" ry="5" transform="rotate(20 34 4)" fill="#c81e2b"/>
+            </g>
+
+            <!-- Right Green & White Striped Gift -->
+            <g transform="translate(278 338)">
+              <rect x="0" y="12" width="60" height="40" rx="5" fill="#c81e2b"/>
+              <rect x="0" y="12" width="60" height="40" rx="5" fill="none" stroke="#146c43" stroke-width="2"/>
+              <rect x="25" y="12" width="10" height="40" fill="#146c43"/>
+              <rect x="-3" y="4" width="66" height="11" rx="3" fill="#146c43"/>
+              <rect x="25" y="4" width="10" height="11" fill="#ffffff"/>
+              <ellipse cx="23" cy="2" rx="8.5" ry="4.5" transform="rotate(-18 23 2)" fill="#fbbf24"/>
+              <ellipse cx="37" cy="2" rx="8.5" ry="4.5" transform="rotate(18 37 2)" fill="#fbbf24"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Interactive Gift Buttons Under the Tree -->
+        <div class="gift-shelf">
+          <p class="gift-prompt">🎁 Open a gift under the tree to see my design values:</p>
+          <div class="gift-buttons" role="group" aria-label="Interactive Christmas gift boxes">
+            
+              <button
+                type="button"
+                class="gift-btn gift-red is-open"
+                data-gift-title="Human Empathy"
+                data-gift-message="Every good product starts with listening closely to real people and noticing small daily frustrations."
+                aria-pressed="true"
+              >
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="gift-bow" aria-hidden="true">🎀</span>
+                <span class="gift-label">Human</span>
+              </button>
+            
+              <button
+                type="button"
+                class="gift-btn gift-green"
+                data-gift-title="Form &amp; Craft"
+                data-gift-message="Curves, proportions, and textures should feel effortless in the hand and bring quiet joy to a room."
+                aria-pressed="false"
+              >
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="gift-bow" aria-hidden="true">🎀</span>
+                <span class="gift-label">Form</span>
+              </button>
+            
+              <button
+                type="button"
+                class="gift-btn gift-cream"
+                data-gift-title="Rapid Prototyping"
+                data-gift-message="Cardboard, clay, foam, and quick sketches teach faster than waiting for the first model to be perfect."
+                aria-pressed="false"
+              >
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="gift-bow" aria-hidden="true">🎀</span>
+                <span class="gift-label">Rapid</span>
+              </button>
+            
+              <button
+                type="button"
+                class="gift-btn gift-berry"
+                data-gift-title="Sustainable Thinking"
+                data-gift-message="Designing modular, repairable objects means less waste and products people treasure for years."
+                aria-pressed="false"
+              >
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="gift-bow" aria-hidden="true">🎀</span>
+                <span class="gift-label">Sustainable</span>
+              </button>
+            
+          </div>
+
+          <div class="gift-reveal-box" id="giftRevealBox" role="status" aria-live="polite">
+            <strong id="giftRevealTitle">Human Empathy</strong>
+            <p id="giftRevealMsg">Every good product starts with listening closely to real people and noticing small daily frustrations.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Candy-cane accent band -->
+<div class="candy-stripe-bar" aria-hidden="true"></div>
+
+<!-- =====================================================================
+     SNAPSHOT METRICS STRIP — Red, Green & Crisp White Highlights
+     ===================================================================== -->
+<section class="highlights-band" aria-label="Product Design Highlights">
+  <div class="container highlights-grid">
+    
+      <div class="highlight-item reveal">
+        <span class="highlight-value">10+</span>
+        <span class="highlight-label">Prototypes Made</span>
+        <span class="highlight-note">Physical &amp; digital concepts</span>
+      </div>
+    
+      <div class="highlight-item reveal">
+        <span class="highlight-value">4</span>
+        <span class="highlight-label">Case Studies</span>
+        <span class="highlight-note">Sketch to working model</span>
+      </div>
+    
+      <div class="highlight-item reveal">
+        <span class="highlight-value">120+</span>
+        <span class="highlight-label">Sketchbook Pages</span>
+        <span class="highlight-note">Form, light &amp; ergonomics</span>
+      </div>
+    
+      <div class="highlight-item reveal">
+        <span class="highlight-value">B.Des</span>
+        <span class="highlight-label">Product Design</span>
+        <span class="highlight-note">2027 Admissions Goal</span>
+      </div>
+    
+  </div>
+</section>
+
+<!-- =====================================================================
+     ABOUT & PRODUCT DESIGN PHILOSOPHY
+     ===================================================================== -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">01 / About &amp; Philosophy</span>
+      <h2 class="section-title">Why I'm pursuing B.Des in Product Design</h2>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-narrative reveal">
+        <p class="about-pull">Great product design feels like a thoughtful gift—surprising at first glance, and deeply useful every single day.</p>
+        
+          <p class="body-prose">Ever since I started taking apart everyday objects to see how hinges, grips, and lids worked, I knew I wanted to design things people actually touch and use. Preparing for a B.Des in Product Design brings together everything I love: sketching, problem-solving, visual storytelling, and hands-on making.</p>
+        
+          <p class="body-prose">My design process begins away from the screen—watching how classmates carry bottles, organize small desks, or wrap gifts during the holidays. From there I sketch rapidly, test quick cardboard and clay mockups, gather honest feedback, and refine proportions until form, comfort, and delight click together.</p>
+        
+
+        <div class="about-signature">
+          <span class="sig-name">Suruthi Manju Venkatesh</span>
+          <span class="mono-label">Grade 12 · Design Portfolio Track · [Your School Name]</span>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        
+          <div class="pillar-card pillar-accent-1 reveal">
+            <span class="pillar-index">01</span>
+            <h3>User Empathy</h3>
+            <p>Observing real routines, hand ergonomics, and moments of friction before drawing the very first line.</p>
+          </div>
+        
+          <div class="pillar-card pillar-accent-2 reveal">
+            <span class="pillar-index">02</span>
+            <h3>Form &amp; Function</h3>
+            <p>Balancing playful visual character—color, rhythm, and silhouette—with practical everyday usability.</p>
+          </div>
+        
+          <div class="pillar-card pillar-accent-3 reveal">
+            <span class="pillar-index">03</span>
+            <h3>Material Curiosity</h3>
+            <p>Exploring wood, recycled plastics, paperboard, fabric, and modular joins that make products repairable and lasting.</p>
+          </div>
+        
+          <div class="pillar-card pillar-accent-4 reveal">
+            <span class="pillar-index">04</span>
+            <h3>Iterative Making</h3>
+            <p>Treating every rough model as a question—testing early, learning fast, and improving with each revision.</p>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     FEATURED PRODUCT DESIGN PORTFOLIO — Filterable Case Studies
+     ===================================================================== -->
+<section id="work" class="section section-tinted">
+  <div class="container">
+    <div class="section-head-split reveal">
+      <div>
+        <span class="section-index">02 / Design Portfolio</span>
+        <h2 class="section-title">Concepts, prototypes &amp; case studies</h2>
+        <p class="section-subtitle">
+          From bottles and desk organizers to warm festive lanterns—explore the
+          research, mockups, and lessons behind every build.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        
+          <button type="button" class="filter-btn" data-filter="industrial">Industrial</button>
+        
+          <button type="button" class="filter-btn" data-filter="furniture &amp; space">Furniture &amp; Space</button>
+        
+          <button type="button" class="filter-btn" data-filter="interaction">Interaction</button>
+        
+          <button type="button" class="filter-btn" data-filter="social impact">Social Impact</button>
+        
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      
+        <article class="project-card reveal" data-category="industrial">
+          <a href="#work" class="project-media-link" tabindex="-1" aria-hidden="true">
+            <div class="project-media">
+              <img
+                src="static/images/project-ecosip.svg"
+                alt="Product design concept illustration of EcoSip Modular Tumbler"
+                loading="lazy"
+              />
+              <span class="project-cat-badge">Industrial</span>
+            </div>
+          </a>
+
+          <div class="project-content">
+            <div class="project-meta-line">
+              <span class="mono-label">01 · 2026</span>
+              <span class="project-role">Product Designer (Concept &amp; Mockup)</span>
+            </div>
+
+            <h3 class="project-title">
+              <a href="#work">EcoSip Modular Tumbler</a>
+            </h3>
+
+            <p class="project-summary">Redesigned the student water bottle with a contoured two-finger carry loop, a washable twist-apart cap that traps zero grime, and festive interchangeable silicone grip sleeves.</p>
+
+            <div class="project-impact">
+              <span class="impact-dot" aria-hidden="true"></span>
+              <span>Tested with 15 student commuters · 93% grip comfort rating</span>
+            </div>
+
+            <ul class="tag-row" aria-label="Methods used in EcoSip Modular Tumbler">
+              
+                <li class="tag">Sketching</li>
+              
+                <li class="tag">Ergonomics</li>
+              
+                <li class="tag">Clay Mockup</li>
+              
+                <li class="tag">Color Systems</li>
+              
+                <li class="tag">CAD Basics</li>
+              
+            </ul>
+
+            <div class="project-footer">
+              <a href="#work" class="text-link">
+                Open Case Study
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <div class="project-ext-links">
+                <a href="https://example.com/ecosip-lookbook" target="_blank" rel="noopener noreferrer">Lookbook</a>
+                <a href="https://github.com/yourusername/ecosip-design" target="_blank" rel="noopener noreferrer">Notes</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="project-card reveal" data-category="furniture &amp; space">
+          <a href="#work" class="project-media-link" tabindex="-1" aria-hidden="true">
+            <div class="project-media">
+              <img
+                src="static/images/project-deskbloom.svg"
+                alt="Product design concept illustration of DeskBloom Study Organizer"
+                loading="lazy"
+              />
+              <span class="project-cat-badge">Furniture &amp; Space</span>
+            </div>
+          </a>
+
+          <div class="project-content">
+            <div class="project-meta-line">
+              <span class="mono-label">02 · 2026</span>
+              <span class="project-role">Industrial &amp; Spatial Designer</span>
+            </div>
+
+            <h3 class="project-title">
+              <a href="#work">DeskBloom Study Organizer</a>
+            </h3>
+
+            <p class="project-summary">A cheerful, glue-free interlocking desk organizer crafted from thin laser-cut bamboo sheets that stores sketch pens, sticky notes, cables, and a phone at the ideal reading angle.</p>
+
+            <div class="project-impact">
+              <span class="impact-dot" aria-hidden="true"></span>
+              <span>Assembles in under 90 seconds · Zero screws or glue</span>
+            </div>
+
+            <ul class="tag-row" aria-label="Methods used in DeskBloom Study Organizer">
+              
+                <li class="tag">Paperboard Model</li>
+              
+                <li class="tag">Orthographic Views</li>
+              
+                <li class="tag">Joinery</li>
+              
+                <li class="tag">Bamboo Craft</li>
+              
+                <li class="tag">Packaging</li>
+              
+            </ul>
+
+            <div class="project-footer">
+              <a href="#work" class="text-link">
+                Open Case Study
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <div class="project-ext-links">
+                <a href="https://example.com/deskbloom" target="_blank" rel="noopener noreferrer">Lookbook</a>
+                <a href="https://github.com/yourusername/deskbloom-plans" target="_blank" rel="noopener noreferrer">Notes</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="project-card reveal" data-category="interaction">
+          <a href="#work" class="project-media-link" tabindex="-1" aria-hidden="true">
+            <div class="project-media">
+              <img
+                src="static/images/project-lumistep.svg"
+                alt="Product design concept illustration of LumiStep Bedside Lantern"
+                loading="lazy"
+              />
+              <span class="project-cat-badge">Interaction</span>
+            </div>
+          </a>
+
+          <div class="project-content">
+            <div class="project-meta-line">
+              <span class="mono-label">03 · 2025</span>
+              <span class="project-role">Product &amp; Lighting Concept Designer</span>
+            </div>
+
+            <h3 class="project-title">
+              <a href="#work">LumiStep Bedside Lantern</a>
+            </h3>
+
+            <p class="project-summary">A soft glowing lantern inspired by cozy holiday window lights. Tilt gently to dim, lift to activate a warm path light, and charge via a magnetic coaster base—built with zero tiny buttons.</p>
+
+            <div class="project-impact">
+              <span class="impact-dot" aria-hidden="true"></span>
+              <span>Finalist · Regional Young Makers Exhibition</span>
+            </div>
+
+            <ul class="tag-row" aria-label="Methods used in LumiStep Bedside Lantern">
+              
+                <li class="tag">Storyboarding</li>
+              
+                <li class="tag">Interaction Design</li>
+              
+                <li class="tag">Lighting Study</li>
+              
+                <li class="tag">CMF Board</li>
+              
+                <li class="tag">Figma</li>
+              
+            </ul>
+
+            <div class="project-footer">
+              <a href="#work" class="text-link">
+                Open Case Study
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <div class="project-ext-links">
+                <a href="https://example.com/lumistep" target="_blank" rel="noopener noreferrer">Lookbook</a>
+                <a href="https://github.com/yourusername/lumistep-concept" target="_blank" rel="noopener noreferrer">Notes</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="project-card reveal" data-category="social impact">
+          <a href="#work" class="project-media-link" tabindex="-1" aria-hidden="true">
+            <div class="project-media">
+              <img
+                src="static/images/project-foldkit.svg"
+                alt="Product design concept illustration of FoldKit Gift Lantern"
+                loading="lazy"
+              />
+              <span class="project-cat-badge">Social Impact</span>
+            </div>
+          </a>
+
+          <div class="project-content">
+            <div class="project-meta-line">
+              <span class="mono-label">04 · 2025</span>
+              <span class="project-role">Lead Designer &amp; Community Organizer</span>
+            </div>
+
+            <h3 class="project-title">
+              <a href="#work">FoldKit Gift Lantern</a>
+            </h3>
+
+            <p class="project-summary">An affordable foldable paper-and-polymer lantern combining a small solar strip with origami pleats so it ships completely flat, unfolds in 5 seconds, and brightens evening study hours.</p>
+
+            <div class="project-impact">
+              <span class="impact-dot" aria-hidden="true"></span>
+              <span>40 handmade kits gifted during our Holiday Charity Drive</span>
+            </div>
+
+            <ul class="tag-row" aria-label="Methods used in FoldKit Gift Lantern">
+              
+                <li class="tag">Origami Geometry</li>
+              
+                <li class="tag">Packaging Design</li>
+              
+                <li class="tag">Low-Cost Materials</li>
+              
+                <li class="tag">User Testing</li>
+              
+            </ul>
+
+            <div class="project-footer">
+              <a href="#work" class="text-link">
+                Open Case Study
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <div class="project-ext-links">
+                <a href="https://example.com/foldkit" target="_blank" rel="noopener noreferrer">Lookbook</a>
+                <a href="https://github.com/yourusername/foldkit-templates" target="_blank" rel="noopener noreferrer">Notes</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     DESIGN JOURNAL & ESSAYS
+     ===================================================================== -->
+<section id="writing" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">03 / Design Journal</span>
+      <h2 class="section-title">Notes on objects, packaging &amp; craft</h2>
+      <p class="section-subtitle">
+        Reflections from my sketchbook—connecting holiday warmth, user empathy,
+        and everyday product storytelling.
+      </p>
+    </div>
+
+    <div class="essay-list">
+      
+        <a href="#writing" class="essay-row reveal">
+          <div class="essay-meta">
+            <span class="mono-label">December 2026</span>
+            <span class="essay-cat">Design Thinking</span>
+          </div>
+
+          <div class="essay-main">
+            <h3 class="essay-title">Why Great Everyday Objects Feel Effortless</h3>
+            <p class="essay-excerpt">Noticing tiny details—mug handles, gift ribbons, and door latches—that quietly teach more about product design than any textbook.</p>
+          </div>
+
+          <div class="essay-cta">
+            <span class="mono-label">4 min read</span>
+            <span class="essay-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      
+        <a href="#writing" class="essay-row reveal">
+          <div class="essay-meta">
+            <span class="mono-label">December 2026</span>
+            <span class="essay-cat">Packaging &amp; Materials</span>
+          </div>
+
+          <div class="essay-main">
+            <h3 class="essay-title">What Christmas Gift Wrapping Taught Me About Packaging Design</h3>
+            <p class="essay-excerpt">Unboxing joy, minimal tape, and sustainable folds—why holiday wrapping is really a joyful studio exercise in structural packaging.</p>
+          </div>
+
+          <div class="essay-cta">
+            <span class="mono-label">3 min read</span>
+            <span class="essay-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      
+        <a href="#writing" class="essay-row reveal">
+          <div class="essay-meta">
+            <span class="mono-label">November 2026</span>
+            <span class="essay-cat">Prototyping</span>
+          </div>
+
+          <div class="essay-main">
+            <h3 class="essay-title">From Rough Napkin Sketch to Working Cardboard Model</h3>
+            <p class="essay-excerpt">Why letting go of perfection in early sketches unlocked faster creativity, better proportions, and stronger design storytelling.</p>
+          </div>
+
+          <div class="essay-cta">
+            <span class="mono-label">3 min read</span>
+            <span class="essay-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     LEADERSHIP & CREATIVE COMMUNITY
+     ===================================================================== -->
+<section id="leadership" class="section section-tinted">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">04 / Leadership &amp; Service</span>
+      <h2 class="section-title">Creating joyful moments with others</h2>
+    </div>
+
+    <div class="timeline">
+      
+        <article class="timeline-item reveal">
+          <div class="timeline-period">
+            <span class="mono-label">2025 — Present</span>
+            <span class="timeline-impact">50+ active makers · 14 studio sessions</span>
+          </div>
+
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="timeline-body">
+            <h3>President &amp; Studio Lead</h3>
+            <p class="timeline-org">School Art, Craft &amp; Product Design Club</p>
+            <p class="timeline-summary">Leading 50+ student makers in weekly sketching jams, cardboard prototyping challenges, color-theory critiques, and our annual Design &amp; Craft Showcase.</p>
+          </div>
+        </article>
+      
+        <article class="timeline-item reveal">
+          <div class="timeline-period">
+            <span class="mono-label">2024 — Present</span>
+            <span class="timeline-impact">40+ holiday kits gifted</span>
+          </div>
+
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="timeline-body">
+            <h3>Lead Organizer</h3>
+            <p class="timeline-org">Holiday Gift &amp; Handmade Kit Charity Drive</p>
+            <p class="timeline-summary">Coordinated student volunteers to design, wrap, and deliver 40+ festive study &amp; craft kits (including FoldKit lanterns) to younger students in our community.</p>
+          </div>
+        </article>
+      
+        <article class="timeline-item reveal">
+          <div class="timeline-period">
+            <span class="mono-label">2025 — 2026</span>
+            <span class="timeline-impact">80+ mentoring hours</span>
+          </div>
+
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="timeline-body">
+            <h3>Peer Mentor — Sketching &amp; Visualization</h3>
+            <p class="timeline-org">Student Creative Commons</p>
+            <p class="timeline-summary">Helping beginners gain confidence with perspective drawing, shading, moodboards, and assembling their first B.Des / design portfolio layouts.</p>
+          </div>
+        </article>
+      
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     B.DES PREPARATION, HONORS & TOOLKIT
+     ===================================================================== -->
+<section id="academics" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">05 / B.Des Prep &amp; Recognition</span>
+      <h2 class="section-title">Design readiness, study &amp; honors</h2>
+    </div>
+
+    <div class="academics-grid">
+      <div class="academic-card reveal">
+        <span class="mono-label">DEGREE &amp; ENTRANCE FOCUS</span>
+        <h3 class="academic-gpa">B.Des Product Design Track · 2027 Applicant</h3>
+        <p class="academic-standing">Preparing for NID / UCEED &amp; Global Design Studio Portfolios</p>
+
+        <div class="academic-sub">
+          <h4>Foundation Subjects</h4>
+          <ul class="tag-row">
+            
+              <li class="tag tag-green">Fine Arts &amp; Visual Design</li>
+            
+              <li class="tag tag-green">Physics (Mechanics &amp; Materials)</li>
+            
+              <li class="tag tag-green">Mathematics &amp; Geometry</li>
+            
+              <li class="tag tag-green">Drafting &amp; Perspective</li>
+            
+              <li class="tag tag-green">English &amp; Storytelling</li>
+            
+              <li class="tag tag-green">Computer Applications</li>
+            
+          </ul>
+        </div>
+
+        <div class="academic-sub">
+          <h4>Product Design Interests</h4>
+          <ul class="interest-list">
+            
+              <li>Industrial &amp; Consumer Products</li>
+            
+              <li>Ergonomics &amp; Human Factors</li>
+            
+              <li>Sustainable Gift &amp; Packaging Design</li>
+            
+              <li>Lighting, Furniture &amp; Spatial Forms</li>
+            
+          </ul>
+        </div>
+      </div>
+
+      <div class="honors-card reveal">
+        <span class="mono-label">HONORS &amp; AWARDS</span>
+        <ul class="honors-list">
+          
+            <li>
+              <span class="honor-year mono-label">2026</span>
+              <div class="honor-info">
+                <strong>Best Prototype &amp; Craftsmanship</strong>
+                <span>School Design &amp; Craft Showcase</span>
+              </div>
+              <span class="honor-scope">School</span>
+            </li>
+          
+            <li>
+              <span class="honor-year mono-label">2026</span>
+              <div class="honor-info">
+                <strong>Community Holiday Drive Award</strong>
+                <span>Student Service Council</span>
+              </div>
+              <span class="honor-scope">Community</span>
+            </li>
+          
+            <li>
+              <span class="honor-year mono-label">2025</span>
+              <div class="honor-info">
+                <strong>Finalist — Young Makers Exhibition</strong>
+                <span>Regional Creative Youth Forum</span>
+              </div>
+              <span class="honor-scope">Regional</span>
+            </li>
+          
+            <li>
+              <span class="honor-year mono-label">2025</span>
+              <div class="honor-info">
+                <strong>Excellence in Sketchbook Observation</strong>
+                <span>Visual Arts Department</span>
+              </div>
+              <span class="honor-scope">School</span>
+            </li>
+          
+            <li>
+              <span class="honor-year mono-label">2024</span>
+              <div class="honor-info">
+                <strong>Merit Prize — Eco Packaging Challenge</strong>
+                <span>Inter-School Design Fest</span>
+              </div>
+              <span class="honor-scope">Inter-School</span>
+            </li>
+          
+        </ul>
+      </div>
+    </div>
+
+    <!-- Grouped Capabilities / Toolkit -->
+    <div class="capabilities-wrap">
+      <div class="section-head reveal">
+        <span class="section-index">06 / Design Toolkit</span>
+        <h2 class="section-title">Skills across research, making &amp; visual craft</h2>
+      </div>
+
+      <div class="capabilities-grid">
+        
+          <div class="capability-card reveal">
+            <h3>Design Thinking &amp; Research</h3>
+            <p class="capability-desc">Turning everyday observations into clear product opportunities.</p>
+            <ul class="tag-row">
+              
+                <li class="tag">User Interviews</li>
+              
+                <li class="tag">Empathy Mapping</li>
+              
+                <li class="tag">Ergonomic Study</li>
+              
+                <li class="tag">Journey Mapping</li>
+              
+                <li class="tag">Problem Framing</li>
+              
+                <li class="tag">Moodboarding</li>
+              
+            </ul>
+          </div>
+        
+          <div class="capability-card reveal">
+            <h3>Sketching, Form &amp; Prototyping</h3>
+            <p class="capability-desc">Bringing ideas alive with hands-on models and 3D thinking.</p>
+            <ul class="tag-row">
+              
+                <li class="tag">Product Sketching</li>
+              
+                <li class="tag">Perspective Views</li>
+              
+                <li class="tag">Cardboard Mockups</li>
+              
+                <li class="tag">Clay &amp; Foam Models</li>
+              
+                <li class="tag">Origami / Packaging</li>
+              
+                <li class="tag">Basic CAD / Blender</li>
+              
+            </ul>
+          </div>
+        
+          <div class="capability-card reveal">
+            <h3>Visual, Color &amp; Digital Craft</h3>
+            <p class="capability-desc">Presenting concepts with strong colour harmony and clarity.</p>
+            <ul class="tag-row">
+              
+                <li class="tag">Color Theory (CMF)</li>
+              
+                <li class="tag">Typography</li>
+              
+                <li class="tag">Storyboarding</li>
+              
+                <li class="tag">Figma Basics</li>
+              
+                <li class="tag">Portfolio Layouts</li>
+              
+                <li class="tag">HTML / CSS / Flask</li>
+              
+            </ul>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CONTACT SECTION — Admissions, Mentors & Creative Collaborations
+     ===================================================================== -->
+<section id="contact" class="section section-tinted">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-intro reveal">
+        <span class="section-index">07 / Say Hello</span>
+        <h2 class="section-title">Let's design something wonderful</h2>
+        <p class="body-prose">
+          Wishing you a joyful holiday season! Whether you're from a B.Des design
+          school, a mentor, or a fellow maker looking to collaborate, feel free to
+          send a note below.
+        </p>
+
+        <div class="direct-contact">
+          <div class="email-copy-box">
+            <div>
+              <span class="meta-key">Direct Email</span>
+              <a href="mailto:suruthi.design@example.com" class="direct-email">suruthi.design@example.com</a>
+            </div>
+            <button
+              type="button"
+              class="btn btn-green btn-sm copy-email-btn"
+              data-email="suruthi.design@example.com"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="social-row">
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="social-pill">
+              GitHub
+            </a>
+            <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" class="social-pill">
+              LinkedIn
+            </a>
+            <a href="#academics" class="social-pill">
+              Printable CV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        
+          
+        
+
+        <form action="mailto:suruthi.design@example.com" method="POST" enctype="text/plain" class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Prof. Priya Nair" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@designschool.edu" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Inquiry Type</label>
+            <select id="topic" name="topic">
+              <option value="B.Des Admissions / Portfolio Review">B.Des Admissions / Portfolio Review</option>
+              <option value="Product Design Collaboration">Product Design Collaboration</option>
+              <option value="Mentorship / Studio Opportunity">Mentorship / Studio Opportunity</option>
+              <option value="Holiday Greeting / General Note">Holiday Greeting / General Note</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="message">Message</label>
+              <span class="char-count" id="charCount">0 / 1200</span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              maxlength="1200"
+              placeholder="Write a message about B.Des opportunities, design feedback, or festive greetings..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Festive Message 🎁</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Candy-cane decorative footer divider -->
+  <div class="candy-stripe-bar" aria-hidden="true"></div>
+
+  <!-- Festive Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-monogram">SMV</span>
+          <span class="brand-meta">
+            <span class="brand-name">Suruthi Manju Venkatesh</span>
+            <span class="brand-sub">[Your School Name] · B.Des Product Design</span>
+          </span>
+        </div>
+        <p class="footer-note">
+          Wishing you a joyful, creative holiday season! Crafted with red, white,
+          evergreen cheer, Python &amp; Flask for my B.Des Product Design journey.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About &amp; Philosophy</a></li>
+          <li><a href="#work">Design Portfolio</a></li>
+          <li><a href="#writing">Design Journal</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#academics">Printable CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:suruthi.design@example.com">Email</a></li>
+          <li><a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="#top" target="_blank" rel="noopener noreferrer">JSON Portfolio API</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Suruthi Manju Venkatesh · Made with joy for Christmas &amp; Product Design.</span>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="static/script.js"></script>
+  
+</body>
+</html>

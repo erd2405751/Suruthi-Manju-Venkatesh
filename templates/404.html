@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="container error-inner">
+    <span class="mono-label">ERROR 404</span>
+    <h1 class="detail-title">This page wandered off the syllabus.</h1>
+    <p class="body-prose">
+      The link you followed may have moved or doesn't exist yet. Let's get you back
+      to the main portfolio.
+    </p>
+    <div class="hero-actions-center">
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Return Home</a>
+      <a href="{{ url_for('resume') }}" class="btn btn-secondary">View Academic CV</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

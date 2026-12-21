@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="db-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f9f5"/>
+      <stop offset="100%" stop-color="#fff8f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#db-bg)"/>
+  <circle cx="640" cy="390" r="190" fill="#c81e2b" fill-opacity="0.09"/>
+  <circle cx="140" cy="95" r="140" fill="#146c43" fill-opacity="0.1"/>
+  <!-- Label -->
+  <text x="58" y="68" fill="#146c43" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">02 · FLAT-PACK DESK JOINERY</text>
+  <text x="58" y="96" fill="#123526" font-family="Georgia, serif" font-size="25" font-weight="700">DeskBloom Organizer</text>
+  <!-- Desk Surface Shadow -->
+  <ellipse cx="400" cy="398" rx="245" ry="20" fill="#123526" fill-opacity="0.11"/>
+  <!-- Back Tall Tray (Pine Green) -->
+  <rect x="200" y="196" width="150" height="190" rx="14" fill="#146c43"/>
+  <rect x="218" y="214" width="114" height="150" rx="8" fill="#0f5534"/>
+  <!-- Sketch Pens sticking out -->
+  <rect x="234" y="138" width="14" height="90" rx="5" fill="#c81e2b" transform="rotate(-10 234 138)"/>
+  <rect x="268" y="128" width="14" height="100" rx="5" fill="#ffffff" stroke="#c81e2b" stroke-width="2"/>
+  <rect x="302" y="146" width="14" height="86" rx="5" fill="#fbbf24" transform="rotate(8 302 146)"/>
+  <!-- Center Phone Stand (Crisp White) -->
+  <rect x="336" y="226" width="156" height="160" rx="16" fill="#ffffff" stroke="#146c43" stroke-width="4"/>
+  <rect x="366" y="246" width="96" height="122" rx="10" fill="#123526"/>
+  <circle cx="414" cy="306" r="24" fill="#c81e2b"/>
+  <text x="414" y="312" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">★</text>
+  <!-- Right Note Drawer (Holly Red) -->
+  <rect x="478" y="266" width="136" height="120" rx="14" fill="#c81e2b"/>
+  <rect x="496" y="294" width="100" height="32" rx="6" fill="#ffffff"/>
+  <circle cx="546" cy="310" r="6" fill="#146c43"/>
+  <rect x="496" y="340" width="100" height="30" rx="6" fill="#fef2f2"/>
+  <circle cx="546" cy="355" r="6" fill="#c81e2b"/>
+  <!-- Cute sticky notes on right tray -->
+  <rect x="502" y="226" width="82" height="44" rx="4" fill="#ffffff" stroke="#c81e2b" stroke-width="2" transform="rotate(-6 502 226)"/>
+  <line x1="514" y1="242" x2="564" y2="236" stroke="#146c43" stroke-width="3" stroke-linecap="round"/>
+  <line x1="516" y1="254" x2="554" y2="250" stroke="#c81e2b" stroke-width="3" stroke-linecap="round"/>
+</svg>

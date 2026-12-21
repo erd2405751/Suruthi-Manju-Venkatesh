@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ essay.title }} | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<article class="detail-page essay-page">
+  <div class="container essay-container">
+    <a href="{{ url_for('home') }}#writing" class="back-link reveal">
+      &larr; Back to Writing &amp; Notes
+    </a>
+
+    <header class="essay-header reveal">
+      <div class="eyebrow-row">
+        <span class="project-cat-inline">{{ essay.category }}</span>
+        <span class="mono-label">{{ essay.date }} · {{ essay.read_time }}</span>
+      </div>
+      <h1 class="detail-title">{{ essay.title }}</h1>
+      <p class="essay-byline">By {{ profile.name }} · {{ profile.school }}</p>
+    </header>
+
+    <div class="essay-body reveal">
+      {% for paragraph in essay.paragraphs %}
+        <p>{{ paragraph }}</p>
+        {% if loop.index == 2 and essay.pull_quote %}
+          <blockquote class="editorial-quote">
+            &ldquo;{{ essay.pull_quote }}&rdquo;
+          </blockquote>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <nav class="next-item-card reveal" aria-label="Next essay">
+      <div>
+        <span class="mono-label">CONTINUE READING</span>
+        <h3>{{ next_essay.title }}</h3>
+        <p>{{ next_essay.date }} · {{ next_essay.read_time }}</p>
+      </div>
+      <a href="{{ url_for('essay_detail', slug=next_essay.slug) }}" class="btn btn-outline-accent">
+        Read Essay &rarr;
+      </a>
+    </nav>
+  </div>
+</article>
+{% endblock %}

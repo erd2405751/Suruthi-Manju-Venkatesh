@@ -1,0 +1,593 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile.name }} — Festive B.Des Product Design Portfolio{% endblock %}
+
+{% block content %}
+<!-- =====================================================================
+     HERO SECTION — Festive Christmas Tree + Interactive Gift Boxes!
+     ===================================================================== -->
+<section id="top" class="hero">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <div class="season-pill reveal">
+        <span aria-hidden="true">🎄</span>
+        <span>{{ profile.season_badge }}</span>
+      </div>
+
+      <p class="hero-greeting reveal">Merry Christmas &amp; Welcome — I'm</p>
+      <h1 class="hero-name reveal">{{ profile.name }}</h1>
+
+      <h2 class="hero-headline reveal">{{ profile.headline }}</h2>
+
+      <p class="hero-lead reveal">{{ profile.hero_intro }}</p>
+
+      <div class="hero-cta-row reveal">
+        <a href="#work" class="btn btn-primary">
+          Explore Design Projects
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+        <a href="{{ url_for('resume') }}" class="btn btn-green">View Design CV</a>
+      </div>
+
+      <div class="hero-meta-strip reveal">
+        <div>
+          <span class="meta-key">Target Degree</span>
+          <span class="meta-val">{{ profile.intended_majors }}</span>
+        </div>
+        <div>
+          <span class="meta-key">Base &amp; Cohort</span>
+          <span class="meta-val">{{ profile.location }} · {{ profile.class_year }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Festive Illustrated Christmas Tree + Clickable Gifts Under the Tree -->
+    <aside class="hero-tree-stage reveal" aria-label="Christmas tree with interactive design gift boxes">
+      <div class="tree-card">
+        <div class="tree-scene">
+          <!-- Custom SVG Christmas Tree with Star, Ornaments, Lights & Gifts -->
+          <svg class="xmas-tree-svg" viewBox="0 0 420 430" role="img" aria-label="Decorated green Christmas tree with red and gold ornaments, twinkling lights, and wrapped gifts underneath">
+            <defs>
+              <linearGradient id="treeTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#229963"/>
+                <stop offset="100%" stop-color="#11613c"/>
+              </linearGradient>
+              <linearGradient id="treeMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b8252"/>
+                <stop offset="100%" stop-color="#0e5232"/>
+              </linearGradient>
+              <linearGradient id="treeBot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#177348"/>
+                <stop offset="100%" stop-color="#0b4027"/>
+              </linearGradient>
+              <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe58f" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Soft snow bank ground -->
+            <ellipse cx="210" cy="390" rx="190" ry="30" fill="#eaf5ef"/>
+            <ellipse cx="210" cy="388" rx="165" ry="21" fill="#ffffff"/>
+
+            <!-- Glowing halo behind star -->
+            <circle class="star-halo" cx="210" cy="54" r="38" fill="url(#starGlow)"/>
+
+            <!-- Tree Trunk -->
+            <rect x="190" y="325" width="40" height="58" rx="7" fill="#6d432b"/>
+            <rect x="200" y="325" width="12" height="58" fill="#825337" opacity="0.5"/>
+
+            <!-- Bottom Pine Tier -->
+            <path d="M210 185 L348 332 Q210 356 72 332 Z" fill="url(#treeBot)"/>
+            <!-- Snow scallops bottom -->
+            <path d="M84 329 Q114 316 144 331 Q174 318 210 334 Q246 318 276 331 Q306 316 336 329" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- Middle Pine Tier -->
+            <path d="M210 120 L318 252 Q210 272 102 252 Z" fill="url(#treeMid)"/>
+            <!-- Snow scallops middle -->
+            <path d="M114 249 Q142 238 172 252 Q210 239 248 252 Q278 238 306 249" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+
+            <!-- Top Pine Tier -->
+            <path d="M210 62 L284 176 Q210 192 136 176 Z" fill="url(#treeTop)"/>
+            <!-- Snow scallops top -->
+            <path d="M148 174 Q178 164 210 177 Q242 164 272 174" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Garland Ribbons -->
+            <path d="M158 158 Q210 182 260 156" fill="none" stroke="#f5b841" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+            <path d="M126 226 Q210 260 294 222" fill="none" stroke="#d92638" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+            <path d="M100 302 Q210 342 320 296" fill="none" stroke="#f5b841" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+            <!-- Ornaments (Red, White, Gold) -->
+            <g class="ornaments">
+              <circle class="orn orn-a" cx="192" cy="128" r="8" fill="#d92638"/>
+              <circle cx="190" cy="125" r="2.2" fill="#ffffff" opacity="0.8"/>
+
+              <circle class="orn orn-b" cx="234" cy="146" r="7.5" fill="#ffffff"/>
+              <circle class="orn orn-c" cx="168" cy="204" r="9.5" fill="#d92638"/>
+              <circle cx="165" cy="200" r="2.6" fill="#ffffff" opacity="0.85"/>
+
+              <circle class="orn orn-a" cx="215" cy="212" r="8.5" fill="#f5b841"/>
+              <circle class="orn orn-b" cx="262" cy="200" r="9" fill="#d92638"/>
+              <circle cx="259" cy="196" r="2.5" fill="#ffffff" opacity="0.8"/>
+
+              <circle class="orn orn-c" cx="136" cy="284" r="10.5" fill="#ffffff"/>
+              <circle class="orn orn-a" cx="184" cy="280" r="11" fill="#d92638"/>
+              <circle cx="180" cy="276" r="3" fill="#ffffff" opacity="0.85"/>
+
+              <circle class="orn orn-b" cx="238" cy="292" r="10" fill="#f5b841"/>
+              <circle class="orn orn-c" cx="288" cy="278" r="10.5" fill="#d92638"/>
+              <circle cx="284" cy="274" r="2.8" fill="#ffffff" opacity="0.8"/>
+            </g>
+
+            <!-- Golden Topper Star -->
+            <polygon
+              class="tree-star"
+              points="210,20 219,43 244,44 224,59 231,82 210,68 189,82 196,59 176,44 201,43"
+              fill="#fbbf24"
+              stroke="#fff4c4"
+              stroke-width="2"
+            />
+
+            <!-- Cute Candy Cane leaning near base -->
+            <g transform="translate(52 330) rotate(-14)">
+              <path d="M12 46 L12 16 A10 10 0 0 1 32 16" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M12 46 L12 16 A10 10 0 0 1 32 16" fill="none" stroke="#d92638" stroke-width="8" stroke-dasharray="7 7" stroke-linecap="round"/>
+            </g>
+
+            <!-- Tiny Decorative Gifts Drawn Directly Beneath the Tree -->
+            <!-- Left Red Gift -->
+            <g transform="translate(88 334)">
+              <rect x="0" y="14" width="58" height="44" rx="5" fill="#c81e2b"/>
+              <rect x="24" y="14" width="10" height="44" fill="#ffffff"/>
+              <rect x="0" y="30" width="58" height="9" fill="#ffffff"/>
+              <rect x="-4" y="6" width="66" height="12" rx="4" fill="#e0313f"/>
+              <rect x="24" y="6" width="10" height="12" fill="#f8fafc"/>
+              <ellipse cx="22" cy="4" rx="9" ry="5" transform="rotate(-18 22 4)" fill="#ffffff"/>
+              <ellipse cx="36" cy="4" rx="9" ry="5" transform="rotate(18 36 4)" fill="#ffffff"/>
+            </g>
+
+            <!-- Center-Left Green Gift -->
+            <g transform="translate(154 344)">
+              <rect x="0" y="12" width="52" height="36" rx="5" fill="#146c43"/>
+              <rect x="22" y="12" width="8" height="36" fill="#d92638"/>
+              <rect x="-3" y="5" width="58" height="10" rx="3" fill="#1e8a56"/>
+              <rect x="22" y="5" width="8" height="10" fill="#e0313f"/>
+              <ellipse cx="20" cy="3" rx="8" ry="4.5" transform="rotate(-15 20 3)" fill="#d92638"/>
+              <ellipse cx="32" cy="3" rx="8" ry="4.5" transform="rotate(15 32 3)" fill="#d92638"/>
+            </g>
+
+            <!-- Center-Right White & Red Tall Gift -->
+            <g transform="translate(216 326)">
+              <rect x="0" y="14" width="54" height="52" rx="5" fill="#ffffff" stroke="#d92638" stroke-width="1.5"/>
+              <rect x="22" y="14" width="10" height="52" fill="#c81e2b"/>
+              <rect x="0" y="34" width="54" height="10" fill="#c81e2b"/>
+              <rect x="-4" y="6" width="62" height="12" rx="4" fill="#fef2f2" stroke="#d92638" stroke-width="1.5"/>
+              <rect x="22" y="6" width="10" height="12" fill="#c81e2b"/>
+              <ellipse cx="20" cy="4" rx="9" ry="5" transform="rotate(-20 20 4)" fill="#c81e2b"/>
+              <ellipse cx="34" cy="4" rx="9" ry="5" transform="rotate(20 34 4)" fill="#c81e2b"/>
+            </g>
+
+            <!-- Right Green & White Striped Gift -->
+            <g transform="translate(278 338)">
+              <rect x="0" y="12" width="60" height="40" rx="5" fill="#c81e2b"/>
+              <rect x="0" y="12" width="60" height="40" rx="5" fill="none" stroke="#146c43" stroke-width="2"/>
+              <rect x="25" y="12" width="10" height="40" fill="#146c43"/>
+              <rect x="-3" y="4" width="66" height="11" rx="3" fill="#146c43"/>
+              <rect x="25" y="4" width="10" height="11" fill="#ffffff"/>
+              <ellipse cx="23" cy="2" rx="8.5" ry="4.5" transform="rotate(-18 23 2)" fill="#fbbf24"/>
+              <ellipse cx="37" cy="2" rx="8.5" ry="4.5" transform="rotate(18 37 2)" fill="#fbbf24"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Interactive Gift Buttons Under the Tree -->
+        <div class="gift-shelf">
+          <p class="gift-prompt">🎁 Open a gift under the tree to see my design values:</p>
+          <div class="gift-buttons" role="group" aria-label="Interactive Christmas gift boxes">
+            {% for gift in profile.christmas_gifts %}
+              <button
+                type="button"
+                class="gift-btn gift-{{ gift.color }}{% if loop.first %} is-open{% endif %}"
+                data-gift-title="{{ gift.title }}"
+                data-gift-message="{{ gift.message }}"
+                aria-pressed="{{ 'true' if loop.first else 'false' }}"
+              >
+                <span class="gift-ribbon-v" aria-hidden="true"></span>
+                <span class="gift-ribbon-h" aria-hidden="true"></span>
+                <span class="gift-bow" aria-hidden="true">🎀</span>
+                <span class="gift-label">{{ gift.title.split(' ')[0] }}</span>
+              </button>
+            {% endfor %}
+          </div>
+
+          <div class="gift-reveal-box" id="giftRevealBox" role="status" aria-live="polite">
+            <strong id="giftRevealTitle">{{ profile.christmas_gifts[0].title }}</strong>
+            <p id="giftRevealMsg">{{ profile.christmas_gifts[0].message }}</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Candy-cane accent band -->
+<div class="candy-stripe-bar" aria-hidden="true"></div>
+
+<!-- =====================================================================
+     SNAPSHOT METRICS STRIP — Red, Green & Crisp White Highlights
+     ===================================================================== -->
+<section class="highlights-band" aria-label="Product Design Highlights">
+  <div class="container highlights-grid">
+    {% for item in profile.highlights %}
+      <div class="highlight-item reveal">
+        <span class="highlight-value">{{ item.value }}</span>
+        <span class="highlight-label">{{ item.label }}</span>
+        <span class="highlight-note">{{ item.note }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- =====================================================================
+     ABOUT & PRODUCT DESIGN PHILOSOPHY
+     ===================================================================== -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">01 / About &amp; Philosophy</span>
+      <h2 class="section-title">Why I'm pursuing B.Des in Product Design</h2>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-narrative reveal">
+        <p class="about-pull">{{ profile.about_lead }}</p>
+        {% for paragraph in profile.about_paragraphs %}
+          <p class="body-prose">{{ paragraph }}</p>
+        {% endfor %}
+
+        <div class="about-signature">
+          <span class="sig-name">{{ profile.name }}</span>
+          <span class="mono-label">{{ profile.grade }} · {{ profile.school }}</span>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        {% for pillar in profile.pillars %}
+          <div class="pillar-card pillar-accent-{{ loop.index }} reveal">
+            <span class="pillar-index">{{ pillar.index }}</span>
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     FEATURED PRODUCT DESIGN PORTFOLIO — Filterable Case Studies
+     ===================================================================== -->
+<section id="work" class="section section-tinted">
+  <div class="container">
+    <div class="section-head-split reveal">
+      <div>
+        <span class="section-index">02 / Design Portfolio</span>
+        <h2 class="section-title">Concepts, prototypes &amp; case studies</h2>
+        <p class="section-subtitle">
+          From bottles and desk organizers to warm festive lanterns—explore the
+          research, mockups, and lessons behind every build.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        {% for category in categories %}
+          <button type="button" class="filter-btn" data-filter="{{ category|lower }}">{{ category }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      {% for project in profile.projects %}
+        <article class="project-card reveal" data-category="{{ project.category|lower }}">
+          <a href="{{ url_for('project_detail', slug=project.slug) }}" class="project-media-link" tabindex="-1" aria-hidden="true">
+            <div class="project-media">
+              <img
+                src="{{ url_for('static', filename=project.image) }}"
+                alt="Product design concept illustration of {{ project.title }}"
+                loading="lazy"
+              />
+              <span class="project-cat-badge">{{ project.category }}</span>
+            </div>
+          </a>
+
+          <div class="project-content">
+            <div class="project-meta-line">
+              <span class="mono-label">{{ project.index }} · {{ project.year }}</span>
+              <span class="project-role">{{ project.role }}</span>
+            </div>
+
+            <h3 class="project-title">
+              <a href="{{ url_for('project_detail', slug=project.slug) }}">{{ project.title }}</a>
+            </h3>
+
+            <p class="project-summary">{{ project.summary }}</p>
+
+            <div class="project-impact">
+              <span class="impact-dot" aria-hidden="true"></span>
+              <span>{{ project.impact }}</span>
+            </div>
+
+            <ul class="tag-row" aria-label="Methods used in {{ project.title }}">
+              {% for tech in project.tech_stack %}
+                <li class="tag">{{ tech }}</li>
+              {% endfor %}
+            </ul>
+
+            <div class="project-footer">
+              <a href="{{ url_for('project_detail', slug=project.slug) }}" class="text-link">
+                Open Case Study
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <div class="project-ext-links">
+                <a href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Lookbook</a>
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">Notes</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     DESIGN JOURNAL & ESSAYS
+     ===================================================================== -->
+<section id="writing" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">03 / Design Journal</span>
+      <h2 class="section-title">Notes on objects, packaging &amp; craft</h2>
+      <p class="section-subtitle">
+        Reflections from my sketchbook—connecting holiday warmth, user empathy,
+        and everyday product storytelling.
+      </p>
+    </div>
+
+    <div class="essay-list">
+      {% for essay in profile.essays %}
+        <a href="{{ url_for('essay_detail', slug=essay.slug) }}" class="essay-row reveal">
+          <div class="essay-meta">
+            <span class="mono-label">{{ essay.date }}</span>
+            <span class="essay-cat">{{ essay.category }}</span>
+          </div>
+
+          <div class="essay-main">
+            <h3 class="essay-title">{{ essay.title }}</h3>
+            <p class="essay-excerpt">{{ essay.excerpt }}</p>
+          </div>
+
+          <div class="essay-cta">
+            <span class="mono-label">{{ essay.read_time }}</span>
+            <span class="essay-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     LEADERSHIP & CREATIVE COMMUNITY
+     ===================================================================== -->
+<section id="leadership" class="section section-tinted">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">04 / Leadership &amp; Service</span>
+      <h2 class="section-title">Creating joyful moments with others</h2>
+    </div>
+
+    <div class="timeline">
+      {% for item in profile.leadership %}
+        <article class="timeline-item reveal">
+          <div class="timeline-period">
+            <span class="mono-label">{{ item.period }}</span>
+            <span class="timeline-impact">{{ item.impact }}</span>
+          </div>
+
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="timeline-body">
+            <h3>{{ item.role }}</h3>
+            <p class="timeline-org">{{ item.organization }}</p>
+            <p class="timeline-summary">{{ item.summary }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     B.DES PREPARATION, HONORS & TOOLKIT
+     ===================================================================== -->
+<section id="academics" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index">05 / B.Des Prep &amp; Recognition</span>
+      <h2 class="section-title">Design readiness, study &amp; honors</h2>
+    </div>
+
+    <div class="academics-grid">
+      <div class="academic-card reveal">
+        <span class="mono-label">DEGREE &amp; ENTRANCE FOCUS</span>
+        <h3 class="academic-gpa">{{ profile.academics.gpa }}</h3>
+        <p class="academic-standing">{{ profile.academics.standing }}</p>
+
+        <div class="academic-sub">
+          <h4>Foundation Subjects</h4>
+          <ul class="tag-row">
+            {% for course in profile.academics.coursework %}
+              <li class="tag tag-green">{{ course }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="academic-sub">
+          <h4>Product Design Interests</h4>
+          <ul class="interest-list">
+            {% for interest in profile.academics.interests %}
+              <li>{{ interest }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="honors-card reveal">
+        <span class="mono-label">HONORS &amp; AWARDS</span>
+        <ul class="honors-list">
+          {% for honor in profile.honors %}
+            <li>
+              <span class="honor-year mono-label">{{ honor.year }}</span>
+              <div class="honor-info">
+                <strong>{{ honor.title }}</strong>
+                <span>{{ honor.org }}</span>
+              </div>
+              <span class="honor-scope">{{ honor.scope }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Grouped Capabilities / Toolkit -->
+    <div class="capabilities-wrap">
+      <div class="section-head reveal">
+        <span class="section-index">06 / Design Toolkit</span>
+        <h2 class="section-title">Skills across research, making &amp; visual craft</h2>
+      </div>
+
+      <div class="capabilities-grid">
+        {% for group in profile.skill_groups %}
+          <div class="capability-card reveal">
+            <h3>{{ group.title }}</h3>
+            <p class="capability-desc">{{ group.description }}</p>
+            <ul class="tag-row">
+              {% for skill in group.skills %}
+                <li class="tag">{{ skill }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CONTACT SECTION — Admissions, Mentors & Creative Collaborations
+     ===================================================================== -->
+<section id="contact" class="section section-tinted">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-intro reveal">
+        <span class="section-index">07 / Say Hello</span>
+        <h2 class="section-title">Let's design something wonderful</h2>
+        <p class="body-prose">
+          Wishing you a joyful holiday season! Whether you're from a B.Des design
+          school, a mentor, or a fellow maker looking to collaborate, feel free to
+          send a note below.
+        </p>
+
+        <div class="direct-contact">
+          <div class="email-copy-box">
+            <div>
+              <span class="meta-key">Direct Email</span>
+              <a href="mailto:{{ profile.socials.email }}" class="direct-email">{{ profile.socials.email }}</a>
+            </div>
+            <button
+              type="button"
+              class="btn btn-green btn-sm copy-email-btn"
+              data-email="{{ profile.socials.email }}"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="social-row">
+            <a href="{{ profile.socials.github }}" target="_blank" rel="noopener noreferrer" class="social-pill">
+              GitHub
+            </a>
+            <a href="{{ profile.socials.linkedin }}" target="_blank" rel="noopener noreferrer" class="social-pill">
+              LinkedIn
+            </a>
+            <a href="{{ url_for('resume') }}" class="social-pill">
+              Printable CV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}" role="alert">
+                <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('contact') }}" method="POST" class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Prof. Priya Nair" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@designschool.edu" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Inquiry Type</label>
+            <select id="topic" name="topic">
+              <option value="B.Des Admissions / Portfolio Review">B.Des Admissions / Portfolio Review</option>
+              <option value="Product Design Collaboration">Product Design Collaboration</option>
+              <option value="Mentorship / Studio Opportunity">Mentorship / Studio Opportunity</option>
+              <option value="Holiday Greeting / General Note">Holiday Greeting / General Note</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="message">Message</label>
+              <span class="char-count" id="charCount">0 / 1200</span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              maxlength="1200"
+              placeholder="Write a message about B.Des opportunities, design feedback, or festive greetings..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Festive Message 🎁</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

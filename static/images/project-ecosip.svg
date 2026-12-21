@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="es-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5f5"/>
+      <stop offset="100%" stop-color="#eaf6ef"/>
+    </linearGradient>
+    <linearGradient id="es-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b91c2b"/>
+      <stop offset="45%" stop-color="#e0313f"/>
+      <stop offset="100%" stop-color="#a61624"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#es-bg)"/>
+  <circle cx="170" cy="400" r="180" fill="#146c43" fill-opacity="0.1"/>
+  <circle cx="640" cy="95" r="160" fill="#c81e2b" fill-opacity="0.1"/>
+  <!-- Soft studio grid -->
+  <g stroke="#146c43" stroke-opacity="0.09" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+    <line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="380" x2="800" y2="380"/>
+  </g>
+  <!-- Shadow under bottle -->
+  <ellipse cx="400" cy="414" rx="145" ry="18" fill="#123526" fill-opacity="0.12"/>
+  <!-- Center Bottle (Holly Red) -->
+  <g transform="translate(344 76)">
+    <!-- Loop Cap -->
+    <path d="M36 28 C36 -6, 76 -6, 76 28" fill="none" stroke="#146c43" stroke-width="14" stroke-linecap="round"/>
+    <rect x="20" y="28" width="72" height="32" rx="10" fill="#146c43"/>
+    <rect x="26" y="34" width="60" height="6" rx="3" fill="#2ea06a"/>
+    <!-- Body -->
+    <rect x="10" y="60" width="92" height="270" rx="28" fill="url(#es-body)"/>
+    <rect x="26" y="76" width="12" height="236" rx="6" fill="#ffffff" fill-opacity="0.22"/>
+    <!-- Swappable Grip Sleeve -->
+    <rect x="10" y="156" width="92" height="106" fill="#ffffff"/>
+    <g fill="#146c43" opacity="0.88">
+      <rect x="20" y="172" width="72" height="7" rx="3.5"/>
+      <rect x="20" y="191" width="72" height="7" rx="3.5"/>
+      <rect x="20" y="210" width="72" height="7" rx="3.5"/>
+      <rect x="20" y="229" width="72" height="7" rx="3.5"/>
+    </g>
+  </g>
+  <!-- Left Mini Swatch Variant (Pine Green) -->
+  <g transform="translate(200 180) scale(0.68)">
+    <rect x="20" y="28" width="72" height="30" rx="10" fill="#c81e2b"/>
+    <rect x="10" y="58" width="92" height="250" rx="28" fill="#146c43"/>
+    <rect x="10" y="150" width="92" height="90" fill="#ffffff"/>
+    <rect x="22" y="168" width="68" height="8" rx="4" fill="#c81e2b"/>
+    <rect x="22" y="190" width="68" height="8" rx="4" fill="#c81e2b"/>
+    <rect x="22" y="212" width="68" height="8" rx="4" fill="#c81e2b"/>
+  </g>
+  <!-- Right Mini Swatch Variant (Snow White) -->
+  <g transform="translate(524 180) scale(0.68)">
+    <rect x="20" y="28" width="72" height="30" rx="10" fill="#146c43"/>
+    <rect x="10" y="58" width="92" height="250" rx="28" fill="#ffffff" stroke="#146c43" stroke-width="3"/>
+    <rect x="10" y="150" width="92" height="90" fill="#c81e2b"/>
+    <rect x="22" y="170" width="68" height="8" rx="4" fill="#ffffff"/>
+    <rect x="22" y="192" width="68" height="8" rx="4" fill="#ffffff"/>
+    <rect x="22" y="214" width="68" height="8" rx="4" fill="#ffffff"/>
+  </g>
+  <!-- Callout Label -->
+  <text x="58" y="68" fill="#c81e2b" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">01 · ERGONOMIC BOTTLE STUDY</text>
+  <text x="58" y="96" fill="#123526" font-family="Georgia, serif" font-size="25" font-weight="700">EcoSip Modular Sleeves</text>
+</svg>

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} — Case Study | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<article class="detail-page">
+  <div class="container">
+    <a href="{{ url_for('home') }}#work" class="back-link reveal">
+      &larr; Back to Selected Work
+    </a>
+
+    <header class="detail-hero reveal">
+      <div class="eyebrow-row">
+        <span class="project-cat-inline">{{ project.category }}</span>
+        <span class="mono-label">{{ project.index }} · {{ project.year }}</span>
+      </div>
+      <h1 class="detail-title">{{ project.title }}</h1>
+      <p class="detail-subtitle">{{ project.subtitle }}</p>
+
+      <div class="detail-actions">
+        <a href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          View Live Demo
+        </a>
+        <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Source on GitHub
+        </a>
+      </div>
+    </header>
+
+    <div class="detail-meta-bar reveal">
+      <div>
+        <span class="meta-key">Role</span>
+        <span class="meta-val">{{ project.role }}</span>
+      </div>
+      <div>
+        <span class="meta-key">Team</span>
+        <span class="meta-val">{{ project.team }}</span>
+      </div>
+      <div>
+        <span class="meta-key">Timeline</span>
+        <span class="meta-val">{{ project.duration }}</span>
+      </div>
+      <div>
+        <span class="meta-key">Outcome</span>
+        <span class="meta-val">{{ project.impact }}</span>
+      </div>
+    </div>
+
+    <figure class="detail-visual reveal">
+      <img
+        src="{{ url_for('static', filename=project.image) }}"
+        alt="Visual showcase for {{ project.title }}"
+      />
+    </figure>
+
+    <div class="case-study-body">
+      <section class="case-block reveal">
+        <span class="section-index">01 / The Context</span>
+        <h2>Problem &amp; Motivation</h2>
+        <p class="body-prose">{{ project.case_study.problem }}</p>
+      </section>
+
+      <section class="case-block reveal">
+        <span class="section-index">02 / The Process</span>
+        <h2>Approach &amp; Execution</h2>
+        <p class="body-prose">{{ project.case_study.approach }}</p>
+
+        <ul class="detail-highlights">
+          {% for point in project.case_study.highlights %}
+            <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="case-block reveal">
+        <span class="section-index">03 / Tech &amp; Tools</span>
+        <h2>Built With</h2>
+        <ul class="tag-row">
+          {% for tech in project.tech_stack %}
+            <li class="tag">{{ tech }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="case-block reveal">
+        <span class="section-index">04 / Impact</span>
+        <h2>Measured Outcome</h2>
+        <p class="body-prose">{{ project.case_study.outcome }}</p>
+      </section>
+
+      <aside class="reflection-callout reveal">
+        <span class="mono-label">PERSONAL REFLECTION</span>
+        <p>&ldquo;{{ project.case_study.reflection }}&rdquo;</p>
+      </aside>
+    </div>
+
+    <!-- Next Case Study Navigation -->
+    <nav class="next-item-card reveal" aria-label="Next project">
+      <div>
+        <span class="mono-label">NEXT CASE STUDY</span>
+        <h3>{{ next_project.title }}</h3>
+        <p>{{ next_project.subtitle }}</p>
+      </div>
+      <a href="{{ url_for('project_detail', slug=next_project.slug) }}" class="btn btn-outline-accent">
+        Explore &rarr;
+      </a>
+    </nav>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="{{ profile.name }} — {{ profile.role }}. {{ profile.hero_intro }}"
+  />
+  <title>{% block title %}{{ profile.name }} — B.Des Product Design Portfolio{% endblock %}</title>
+
+  <!-- Prevent flash of wrong theme & enable progressive scroll reveals -->
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Friendly, expressive display + clean UI font pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <!-- Continuous gentle snowfall canvas overlay -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Candy-cane scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Sticky Festive Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('home') }}#top" class="brand" aria-label="{{ profile.name }} Home">
+        <span class="brand-monogram">{{ profile.monogram }}</span>
+        <span class="brand-meta">
+          <span class="brand-name">{{ profile.name }}</span>
+          <span class="brand-sub">B.Des Product Design · {{ profile.class_year }}</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="{{ url_for('home') }}#about" class="nav-link" data-section="about">About</a>
+        <a href="{{ url_for('home') }}#work" class="nav-link" data-section="work">Portfolio</a>
+        <a href="{{ url_for('home') }}#writing" class="nav-link" data-section="writing">Journal</a>
+        <a href="{{ url_for('home') }}#leadership" class="nav-link" data-section="leadership">Leadership</a>
+        <a href="{{ url_for('home') }}#academics" class="nav-link" data-section="academics">B.Des Prep</a>
+        <a href="{{ url_for('resume') }}" class="nav-link {% if request.endpoint == 'resume' %}is-active{% endif %}">CV</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-pill-btn"
+          id="snowToggle"
+          aria-label="Toggle snowfall effect"
+          aria-pressed="true"
+          title="Pause or resume snowfall"
+        >
+          <span class="snow-icon" aria-hidden="true">❄</span>
+          <span class="snow-label">Snow</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch color theme"
+          title="Switch between Snow White & Pine Night theme"
+        >
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="{{ url_for('home') }}#contact" class="btn btn-primary btn-nav">Contact</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Twinkling Christmas Lights String along navbar bottom edge -->
+    <div class="fairy-lights" aria-hidden="true">
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-white"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-green"></span>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="container mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="{{ url_for('home') }}#about">About &amp; Philosophy</a>
+        <a href="{{ url_for('home') }}#work">Design Portfolio</a>
+        <a href="{{ url_for('home') }}#writing">Design Journal</a>
+        <a href="{{ url_for('home') }}#leadership">Leadership &amp; Craft</a>
+        <a href="{{ url_for('home') }}#academics">B.Des Prep &amp; Honors</a>
+        <a href="{{ url_for('resume') }}">Printable Design CV</a>
+        <a href="{{ url_for('home') }}#contact" class="mobile-nav-cta">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Candy-cane decorative footer divider -->
+  <div class="candy-stripe-bar" aria-hidden="true"></div>
+
+  <!-- Festive Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-monogram">{{ profile.monogram }}</span>
+          <span class="brand-meta">
+            <span class="brand-name">{{ profile.name }}</span>
+            <span class="brand-sub">{{ profile.school }} · B.Des Product Design</span>
+          </span>
+        </div>
+        <p class="footer-note">
+          Wishing you a joyful, creative holiday season! Crafted with red, white,
+          evergreen cheer, Python &amp; Flask for my B.Des Product Design journey.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}#about">About &amp; Philosophy</a></li>
+          <li><a href="{{ url_for('home') }}#work">Design Portfolio</a></li>
+          <li><a href="{{ url_for('home') }}#writing">Design Journal</a></li>
+          <li><a href="{{ url_for('home') }}#leadership">Leadership</a></li>
+          <li><a href="{{ url_for('resume') }}">Printable CV</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:{{ profile.socials.email }}">Email</a></li>
+          <li><a href="{{ profile.socials.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="{{ profile.socials.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="{{ url_for('api_portfolio') }}" target="_blank" rel="noopener noreferrer">JSON Portfolio API</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; {{ profile.year }} {{ profile.name }} · Made with joy for Christmas &amp; Product Design.</span>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
